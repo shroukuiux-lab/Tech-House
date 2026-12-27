@@ -1,0 +1,289 @@
+RECREATION PROMPT: Tech House (بيت التكنولوجيا) redesigned in the Oxira design language
+
+Build a complete Arabic (RTL) marketing website for Tech House (بيت التكنولوجيا), a Saudi software and digital-marketing company in Riyadh. The single idea is to keep Tech House's existing pages, content and routes, but restyle them with the layout, section patterns and visual language of oxira.sa, and add the Oxira-style sections Tech House lacks. Do not create any page that does not already exist on techhouseksa.com. Deliver one self-contained index.html (inline CSS and vanilla JS, no framework, no build step, hash-based router). Rebuild every behaviour with the same numbers. Values marked (default) were not in the source.
+
+1. Libraries
+
+None. Everything is vanilla HTML/CSS/JS.
+Failsafe: if Google Fonts fails to load, the fallback font stack in §2 renders. If any image fails (onerror), replace it with a --bg-soft block of the same aspect ratio containing the alt text centered. Every page must be readable with JS disabled except for reveal animations (.reveal elements are visible by default and only hidden once JS adds html.js).
+
+2. Fonts
+Family	Use	Weights	Source
+IBM Plex Sans Arabic (default)	All text (Arabic and Latin)	400, 500, 600, 700	Google Fonts https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap
+
+Fallback stack: "IBM Plex Sans Arabic", Tahoma, "Segoe UI", system-ui, sans-serif. Set <html lang="ar" dir="rtl">. Use letter-spacing: 0 everywhere (Arabic).
+
+3. Head, tokens and scaling
+
+Title: افضل شركة تسويق رقمي في السعودية | بيت التكنولوجيا
+Meta description: تصنف شركة بيت التكنولوجيا ضمن أفضل شركات التسويق الرقمي في السعودية، بخبرة تتجاوز 8 سنوات في السوق السعودي، وشراكات مع أبرز العلامات التجارية في المملكة.
+Also include: og:title, og:description, og:site_name = Tech House, og:locale = ar, og:type = website, theme-color = #ED2924, viewport width=device-width, initial-scale=1.
+
+Color tokens
+
+Token	Hex	Use
+--brand	#ED2924	Tech House brand red, primary buttons, accents (from source theme-color)
+--brand-dark	#C81E1A (default)	Button hover
+--ink	#0A253E (default; Oxira's theme color)	Headings, dark sections, footer
+--text	#1F2F3F (default)	Body text
+--muted	#5B6B7C (default)	Secondary text
+--bg	#FFFFFF	Page background
+--bg-soft	#F5F7FA (default)	Alternate section background
+--border	#E3E8EF (default)	Card and table borders
+--ok	#1F9D55 (default)	✓ marks
+--bad	#98A4B3 (default)	– marks
+--wa	#25D366 (default)	WhatsApp button and chat accents
+--on-dark	#FFFFFF / rgba(255,255,255,.72)	Text on --ink
+
+Root font-size (rem system): 1rem = html font-size.
+
+≥1024px: clamp(15px, 1.111vw, 18px) (16px at 1440)
+640–1023px: 15px
+<640px: 14px
+
+All sizes below are in rem.
+
+Breakpoints: desktop ≥1024, tablet 640–1023, phone <640.
+Reset: *,*::before,*::after{box-sizing:border-box}, body{margin:0}, img{max-width:100%;display:block}, a{color:inherit;text-decoration:none}, button{font:inherit;cursor:pointer}, ul{list-style:none;margin:0;padding:0}, html{scroll-behavior:smooth}, :focus-visible{outline:2px solid var(--brand);outline-offset:3px}.
+Layout: .container{max-width:75rem;margin-inline:auto;padding-inline:1.5rem} (1rem on phone). Section vertical padding 6rem / 4.5rem / 3.5rem. Card radius 1.25rem, button radius 0.75rem, shadow 0 8px 30px rgba(10,37,62,.08) (all default).
+
+Type styles
+
+Style	Desktop	Tablet	Phone	Weight / line-height
+H1	4rem	3rem	2.25rem	700 / 1.2
+H2	2.5rem	2.125rem	1.75rem	700 / 1.3
+H3	1.5rem	1.375rem	1.25rem	600 / 1.4
+Body	1.0625rem	1rem	1rem	400 / 1.8
+Small	0.875rem	0.875rem	0.8125rem	400 / 1.6
+Eyebrow	0.875rem	0.875rem	0.8125rem	600 / 1.4, color --brand
+Button	1rem	1rem	1rem	600 / 1
+4. Assets
+
+Use one CONFIG object. Every value below is a default taken from the live site; each <img> has an onerror fallback.
+
+js
+const CONFIG = {
+  site: "https://techhouseksa.com",
+  cdn: "https://dashboard.techhouseksa.com/uploads",
+  whatsapp: "https://wa.me/966547184428",
+  phone: "+966547184428", email: "info@techhouseksa.com",
+  address: "ش عبدالله الإحسائي - الرياض",
+  addressLink: "https://maps.app.goo.gl/GrJPwYsDNjh3xFiw7",
+  social: { instagram:"https://www.instagram.com/techhouseksa", linkedin:"https://www.linkedin.com/company/techhouseksa/", x:"https://x.com/techhouseksa", whatsapp:"https://wa.me/966547184428" },
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.51106927429!2d46.81072890000001!3d24.743660499999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f009227301b49%3A0x929a26476d34696f!2sAbdullah%20Al%20Ihsai%2C%20An%20Nasim%20Al%20Gharbi%2C%20Riyadh%2014231%2C%20Saudi%20Arabia!5e0!3m2!1sen!2seg!4v1765791765738!5m2!1sen!2seg",
+  stats: { projects: 0, clients: 0, solutions: 0 },   // PLACEHOLDER targets, see Questions
+  partnerLogos: [], clientLogos: []                    // PLACEHOLDER arrays of {src, alt}
+};
+Asset	Shows	Size	Source
+Logo (dark bg)	Tech House logo	unknown, height 2.5rem (default)	{site}/images/logo/logo.webp
+Logo (light, footer)	Tech House logo	unknown, height 3rem (default)	{site}/images/logo/logo-light.webp, logo-light2.webp
+Hero image	Hero visual	unknown, 16:11 (default)	{site}/images/hero/hero.webp
+Title ornament	Small ornament above each section title	unknown, 2.5rem wide (default)	{site}/images/title/title.webp
+Footer pattern	Background pattern	tiled	{site}/images/pattern.webp
+Arrow icon	Inside buttons, pointing left (RTL)	1rem	{site}/images/icons/arrow-left.svg
+Star icon	Testimonial rating, 5 per testimonial	1.25rem	{site}/images/icons/star.svg
+Icons	Instagram, WhatsApp, LinkedIn	1.5rem	{site}/images/icons/{instagram,whatsapp,linkedin}.svg, {site}/images/social-icons/*.webp, x-icon.svg
+About image	About section visual	unknown, 4:3 (default)	{cdn}/about-home/desktop/DF2VJEoCazahywBfubug.webp
+Service images (4)	Service tiles	4:3 (default)	{cdn}/service/desktop/iWNG7D4jNjfd8nUKqme5.webp, h58T9E2fgTezM52De268.webp, S5bl2VV6yBI2Kf4FrCu3.webp, 72Ao29PY7vpgaeQoyIKY.webp
+Project images (3)	Project covers	16:10 (default)	{cdn}/service/desktop/3P3mcbPr25RcOMdjPIIw.webp (طلاب السعودية), ixuXX5V0K8ELaR7Z7m6y.webp (أصداء الخليج), N8vIJtVwcb4YUL9DIGHv.webp (فبيكو)
+Testimonial avatars (3)	Client faces	1:1, 3.5rem	{cdn}/testimonial/desktop/YapAhMENgEzbt0lICdyw.webp (خالد عثمان), lyA71IbE7hw0Hb7TRRFW.webp (رنا السيد), hoON1LNnTfPWlq4yTWmr.webp (يوسف رشاد)
+Article images	Article covers	unknown	Not in source: use a --bg-soft block with the article's initials (default)
+Partner and client logos	Logo strips	unknown	Not in source: render from CONFIG.partnerLogos and clientLogos; if empty, show 8 neutral gray rounded placeholders (default)
+5. Page structure
+5.0 Routing: only pages that exist on Tech House
+
+Hash router; the Arabic path is the hash. Active nav link gets --brand color and a 2px underline. Scroll to top on route change.
+
+Route	Page
+#/	الرئيسية
+#/من-نحن	من نحن
+#/الخدمات	الخدمات
+#/الخدمات/<slug>	Service detail (11 slugs below)
+#/المشاريع	المشاريع
+#/المشاريع/<slug>	Project detail (3 slugs below)
+#/الوظائف	الوظائف
+#/المقالات	المقالات
+#/المقالات/<slug>	Article detail (3 slugs below)
+#/اتصل-بنا	تواصل معنا
+#/سياسة-الخصوصية	سياسة الخصوصية
+
+Service slugs and names (the 11 real services): بناء-العلامة-التجارية-والهوية (بناء العلامة التجارية والهوية) · التسويق-عبر-المؤثرين-السعوديين-والعالميين (التسويق عبر المؤثرين السعوديين والعالميين) · التسويق-بالمحتوى (التسويق بالمحتوى) · إعلانات-الدفع-مقابل-النقر (إعلانات الدفع مقابل النقر) · التسويق-عبر-الفيديو (التسويق عبر الفيديو) · تطوير-التطبيقات-الجوالة (تطوير التطبيقات الجوالة) · تصميم-وتطوير-المواقع-الإلكترونية (تصميم وتطوير المواقع الإلكترونية) · تحسين-محركات-البحث (تحسين محركات البحث) · البرمجيات-والأنظمة-المتكاملة (البرمجيات والأنظمة المتكاملة) · ذكاء-اصطناعي (ذكاء اصطناعي) · إدارة-وسائل-التواصل-الاجتماعي (إدارة وسائل التواصل الاجتماعي).
+Project slugs: طلاب-السعودية-إدارة-وسائل-التواصل-الاجتماعي · صحيفة-أصداء-الخليج-موقع-إلكتروني · فبيكو-إدارة-وسائل-التواصل-الاجتماعي.
+Article slugs: ماهي-علاقة-الـ-seo-بالتسويق-الرقمي · السيو-التقني-technical-seo · السيو-الداخلي-on-page-seo.
+
+5.1 Fixed elements
+Header (sticky, top 0, z-index 50, height 4.5rem, white at 92% opacity with backdrop-filter: blur(12px), bottom border --border appears after 24px scroll). RTL order from the right: logo, links (الرئيسية، من نحن، الخدمات، المشاريع، الوظائف، المقالات), then on the left a primary button تواصل معنا → #/اتصل-بنا. The Services link opens a hover dropdown (Oxira's mega-menu pattern) listing the 11 services plus a footer link "كل الخدمات". No language switcher, no login, no notifications.
+Mobile menu (<1024px): hamburger button (aria-label "Open main menu"), a drawer from the right, 100vw wide, --ink background, links stacked at 1.25rem with 1rem gaps, the services list as an accordion, تواصل معنا at the bottom, and a close button.
+Floating WhatsApp button: fixed, bottom 1.25rem, left 1.25rem, 3.5rem circle, --wa, WhatsApp icon, title="Contact us on WhatsApp", links to CONFIG.whatsapp.
+5.2 Home sections, top to bottom
+
+Sections marked NEW are the Oxira-style additions. All other sections are existing Tech House content, restyled.
+
+H1. Hero. White background with a soft --brand radial glow (default). Two columns on desktop: text on the right, visual on the left.
+
+Eyebrow: شركة برمجيات وتسويق رقمي في السعودية
+H1: ابتكارات تسويقية رقمية تصنع الفرق لشركتك.
+Paragraph: بخبرة تتجاوز 8 سنوات في السوق السعودي، وشراكات مع أبرز العلامات التجارية في المملكة.
+Primary button: احصل على خدماتنا + arrow → #/الخدمات. Secondary outline button: احجز موعدك → #/اتصل-بنا.
+Social icons row (Instagram, WhatsApp, LinkedIn) under the buttons.
+Visual: hero.webp inside a rounded card, with two floating mini-cards (Oxira pattern): a project card (طلاب السعودية image with caption إدارة وسائل التواصل الاجتماعي) and a small chat bubble card (text: مساعد بيت التكنولوجيا / كيف نقدر نخدمك اليوم؟ (default)).
+Tablet and phone: single column, visual below the text, floating cards hidden on phone.
+
+H2. Marquee strip. --ink background, height 3.5rem. The text بيت التكنولوجيا شريكك نحو النجاح الرقمي repeats (20 copies in the source), separated by a small --brand dot.
+
+H3. شركاؤنا and عملاؤنا. Two stacked logo marquees (Oxira's trust strip), each with the ornament and H2 title (شركاؤنا, عملاؤنا). Logos are grayscale at 60% opacity, full color on hover.
+
+H4. من نحن (--bg-soft). Two columns: the about image on the left, text on the right.
+
+Title: من نحن
+Text: شركة برمجيات وتسويق رقمي في السعودية، نقدم حلولًا مبتكرة وخدمات رقمية تشمل تصميم المواقع الإلكترونية، وتحسين محركات البحث، وتطوير تطبيقات الجوال، وحلول الذكاء الاصطناعي، والتسويق عبر المؤثرين والمشاهير، وإدارة وسائل التواصل الاجتماعي، وقد حققنا توسعًا كبيرًا مع عملائنا في المملكة العربية السعودية.
+Three stat cards: مشاريع قيد التنفيذ, عملاء سعداء, حلول مبتكرة (numbers count up, see §6.3).
+Button: معرفة المزيد → #/من-نحن.
+
+H5. NEW: لماذا بيت التكنولوجيا؟ (Oxira's "ما الذي يختلف عندنا؟")
+
+Eyebrow لماذا بيت التكنولوجيا؟, H2 ما الذي يميّزنا؟ (default), intro مقارنة صريحة بين طريقة عملنا والطريقة المعتادة لدى الوكالات التقليدية. (default, adapted)
+Comparison table, 3 columns: البند / بيت التكنولوجيا / الوكالة التقليدية. The Tech House column has a --ok ✓ and a subtle --brand tint (5% opacity); the other has a --bad –. Rows (all default copy except the 8-year and "support" facts):
+Row	Tech House	Traditional agency
+كل شيء في مكان واحد	تسويق ومواقع وتطبيقات وذكاء اصطناعي وSEO وسوشيال ميديا في فريق واحد	كل خدمة لدى جهة مختلفة
+الخبرة	أكثر من 8 سنوات في السوق السعودي	تختلف من جهة لأخرى
+تقنية نبنيها بأنفسنا	برمجيات وتطبيقات وحلول ذكاء اصطناعي من تطوير فريقنا	تعتمد على مزودين خارجيين
+قياس النتيجة	تقارير مرتبطة بالنتائج الفعلية كالتواصل والعملاء المحتملين	تقارير إعجابات ومشاهدات
+الدعم	دعم مستمر بعد التسليم	ينتهي الدعم مع التسليم
+الشراكة	شريكك من البداية للنهاية	تنفيذ دون متابعة
+Four value cards below the table (2×2 on tablet, 1 column on phone): تقنية نبنيها بأنفسنا, ذكاء اصطناعي في كل خطوة, تقرير يقيس ما يهمك, شراكة ودعم مستمر, each with a line icon and one sentence (default).
+Buttons: احصل على خدماتنا → #/الخدمات, احجز موعدك → #/اتصل-بنا.
+Phone: the table scrolls horizontally inside an overflow-x:auto wrapper, with the first column sticky.
+
+H6. خدماتنا (replaces the image-collage service layout, Oxira's "ما نقدمه" grid).
+
+Ornament, H2 خدماتنا, link خدمات اكثر + arrow → #/الخدمات.
+Grid of 11 cards (3 columns desktop, 2 tablet, 1 phone). Each card: line icon in a 3rem tinted circle, H3 service name, one-line description (default), arrow. Click opens the service detail route. The 4 service images are used as card thumbnails for: ذكاء اصطناعي, تحسين محركات البحث, إدارة وسائل التواصل الاجتماعي, البرمجيات والأنظمة المتكاملة, in the order of the source. Note: the source's image/title pairs are mismatched, see Questions.
+
+H7. NEW: ذكاء اصطناعي spotlight (Oxira's AI-agent block), --ink background, white text.
+
+Badge ذكاء اصطناعي · eyebrow جديد من بيت التكنولوجيا (default)
+H2 حلول ذكاء اصطناعي تعمل لصالح أعمالك (default)
+Paragraph (default): نطوّر حلول ذكاء اصطناعي وأتمتة تخدم عملاءك وتختصر وقت فريقك، من الرد على الاستفسارات إلى تنظيم الطلبات.
+4 bullets (default): ردود فورية على استفسارات العملاء · فهم اللهجات والرد بلغة العميل · تسجيل الطلبات وتحويلها لفريقك · تعمل وفق معلومات نشاطك فقط
+Buttons: اكتشف خدمة الذكاء الاصطناعي → #/الخدمات/ذكاء-اصطناعي, احجز موعدك → #/اتصل-بنا. No prices, no new page.
+Right side: tab chips (see the table below) and a phone-style chat mockup. Caption under it: محادثات توضيحية على أنشطة تجريبية. (default)
+Tab	Header name	Messages (user / bot, alternating, with times)
+مراكز طبية	عيادة الابتسامة · متصل الآن	1 user: السلام عليكم، ابي احجز موعد تنظيف أسنان (9:41 م) · 2 bot: وعليكم السلام، حيّاك الله 🌷 عندنا مواعيد متاحة بكرة الساعة 4:30 م و 6:00 م. أي وقت يناسبك؟ · 3 user: 6 تمام (9:42 م) · 4 bot: تم تسجيل حجزك ✅ تنظيف أسنان، بكرة 6:00 م. بنرسل لك تذكير قبل الموعد بساعتين.
+مدارس	(default) مدرسة تجريبية	1 user voice note, 0:14 (7:05 م) · 2 bot: أهلاً بك 👋 أرسلت لك تفاصيل الرسوم وخطوات التسجيل للصف الرابع 📄 تحب أحجز لك زيارة للمدرسة؟ · 3 user: ايوه يوم الأحد (7:06 م) · 4 bot: تمام، سجلت طلب الزيارة يوم الأحد ✅ وبيتواصل معك قسم القبول لتأكيد الوقت.
+متاجر إلكترونية	(default) متجر تجريبي	1 user: طلبي وصل فين؟ رقم الطلب 4471 (11:20 ص) · 2 bot: طلبك #4471 خرج للتوصيل اليوم 🚚 ومتوقع يوصلك قبل 9 مساءً. · 3 user: عندكم نفس الشنطة باللون الأسود؟ (11:21 ص) · 4 bot: إيه متوفرة ✅ هذا رابطها باللون الأسود. أضيفها لسلتك؟
+معارض وفعاليات	(default) معرض تجريبي	1 user: وين بوابة دخول العارضين؟ (7:52 ص) · 2 bot: بوابة العارضين رقم 3 من الجهة الشمالية، وتفتح 8:00 ص 📍 أرسل لك الموقع على الخريطة؟ · 3 user: فيه تسريب مويه عند جناح B12 (7:54 ص) · 4 bot: تم تسجيل البلاغ ✅ رقم 1182، وأُبلغ فريق الصيانة الآن. شكراً لك.
+
+Bubble styling (default): user bubbles in --wa tint on the right, bot bubbles white on the left, radius 1rem, max-width 80%, input bar at the bottom with the text اكتب رسالة (disabled).
+
+H8. المشاريع (Oxira's "من أعمالنا" card style).
+
+Ornament, H2 المشاريع, link مشاريع اكثر + arrow → #/المشاريع.
+3 cards (3 columns desktop, 1 phone): image, category tag, H3 title, description (real text), button عرض تفاصيل المشروع. Content:
+Tag إدارة وسائل التواصل الاجتماعي · title طلاب السعودية - إدارة منصات التواصل · طلاب السعودية منصة متخصصة في دعم الطلاب داخل المملكة العربية السعودية، تهدف إلى تسهيل الدراسة بالخارج من خلال تقديم معلومات وإرشادات واضحة تساعد الطلاب على اختيار الوجهة والبرنامج الدراسي المناسب عبر وسائل التواصل الاجتماعي
+Tag موقع إلكتروني · title صحيفة أصداء الخليج - موقع إلكتروني · صحيفة أصداء الخليج هي صحيفة سعودية مرخصة تقدم الأخبار والتقارير الحصرية، بدأنا المشروع بفهم أهداف الصحيفة التي ركزت على تعزيز حضورها الرقمي، تحسين تجربة القراءة للجمهور، وتسريع إنتاج المحتوى بدقة أكبر، خاصة مع التوسع في الأخبار اليومية والفيديوهات ولتحقيق هذا الهدف علينا الاعتماد على خبراتنا في تصميم وتطوير المواقع الالكترونية
+Tag إدارة وسائل التواصل الاجتماعي · title فبيكو - إدارة منصات التواصل · يهدف مشروع فبيكو إلى تطوير حضور رقمي متكامل يعكس قوة العلامة التجارية ويمكّنها من التواصل بفعالية أكبر مع جمهورها، تمحورت رؤيتنا حول بناء تجربة حديثة، واضحة، وسهلة الاستخدام تُبرز احترافية الشركة وتدعم أهدافها الاستراتيجية باتسخدام احدث طرق التسويق عبر وسائل التواصل الاجتماعي
+Card descriptions are clamped to 4 lines on the home page.
+
+H9. اراء العملاء. A slider card. Active testimonial: text إدارة وسائل التواصل الاجتماعي مع بيت التكنولوجيا أحدثت فرقًا واضحًا، أفكار مبتكرة حققت مشاهدات عالية وتفاعل قوي من الجمهور., 5 stars, name رنا السيد, role مديرة تسويق, avatar. Three avatars (خالد عثمان، رنا السيد، يوسف رشاد) act as selectors beside the card. Only رنا السيد has text in the source (see Questions).
+
+H10. المقالات. Ornament, H2 المقالات, link مقالات اكثر + arrow → #/المقالات. 3 cards (cover, date, title): ماهي علاقة الـ seo بالتسويق الرقمي (28 جمادى الآخر 1448 هـ), السيو التقني technical seo (26 جمادى الآخر 1448 هـ), السيو الداخلي on-page seo (21 جمادى الآخر 1448 هـ).
+
+H11. NEW: CTA band (Oxira's closing "لنبدأ مشروعك القادم"). --brand background, white text, rounded 2rem container. H2 لديك مشروع؟ اجعله ينطلق في عالم التكنولوجيا, primary white button احجز موعدك → #/اتصل-بنا, secondary outline button تواصل عبر واتساب (default) → CONFIG.whatsapp.
+
+H12. تواصل معنا (form + map).
+
+Ornament, title تواصل معنا, subtitle نجاحك الرقمي يبدأ بخطوة معنا، بداية تصنع الفرق.
+Fields: الاسم الكامل (text, required), البريد الإلكتروني (email, required), رقم الجوال (tel, with a fixed +966 prefix chip, required), اكتب رسالتك (textarea, 5 rows, required). Button إرسال + arrow.
+Validation (default): inline errors in --brand, text هذا الحقل مطلوب; on success replace the form with تم إرسال رسالتك، سنتواصل معك قريباً. No backend: the submit handler is a stub CONFIG.onSubmit(data).
+Map: iframe from CONFIG.mapEmbed, height 22rem (16rem phone), rounded.
+
+H13. Footer (--ink, pattern.webp at 6% opacity). Four columns (2 on tablet, 1 on phone), then a legal strip.
+
+Col 1: light logo and نحن شريكك الحقيقي من البداية للنهاية، نقدم لك حلول مبتكرة، تقنيات حديثة ودعم مستمر لضمان أن كل خطوة نحو نجاحك الرقمي متقنة ومثمرة, then social icons (Instagram, WhatsApp, LinkedIn, X).
+Col 2 خدماتنا: the 11 services, each linking to its detail route.
+Col 3 روابط سريعة: من نحن، المشاريع، الوظائف، المقالات، الخدمات، تواصل معنا.
+Col 4 التواصل: phone +966547184428 (tel link), info@techhouseksa.com (mailto), ش عبدالله الإحسائي - الرياض (maps link).
+Legal strip: جميع الحقوق محفوظة + light logo + © 2025 (source value, see Questions) · link سياسة الخصوصية → #/سياسة-الخصوصية.
+5.3 Inner pages (existing pages only, Oxira patterns added)
+
+All inner pages start with a page header band (--bg-soft, breadcrumb الرئيسية / <page>, H1) and end with the H11 CTA band and the footer. Oxira's inner pages were not inspected, so the added sections below follow the Oxira homepage patterns (default).
+
+Page	Sections (top to bottom)
+من نحن	Header band · about text (same copy as H4) + about image · 3 stat cards (§6.3) · NEW 4 value cards (from H5) · شركاؤنا and عملاؤنا logo strips · CTA band
+الخدمات	Header band · NEW intro line (default): خدمات تسويق وبرمجة وذكاء اصطناعي يغطيها فريق واحد. · the 11-card grid (H6) · NEW comparison table (H5) · CTA band
+Service detail	Header band with service name · 2 columns: intro text (default, one short paragraph) + related image if one exists · NEW "ما الذي ستحصل عليه" 4 bullet cards (default) · "خدمات أخرى" row of 3 other service cards · CTA band
+المشاريع	Header band · NEW category filter chips (Oxira pattern): الكل, إدارة وسائل التواصل الاجتماعي, موقع إلكتروني · project cards grid (full descriptions, no clamp) · CTA band
+Project detail	Header band · cover image · title · full description (real text above) · button احجز موعدك · "مشاريع أخرى" row · CTA band
+الوظائف	Header band · intro (default): انضم إلى فريق بيت التكنولوجيا. · empty state (default): لا توجد وظائف متاحة حالياً + button تواصل معنا → #/اتصل-بنا · CTA band
+المقالات	Header band · article cards grid (3 columns) · CTA band
+Article detail	Header band · date · title · body (default: lorem-free short intro line, then المحتوى قيد الإضافة) · "مقالات أخرى" row
+تواصل معنا	Header band · NEW 3 contact info cards (phone, email, address) · the H12 form and map
+سياسة الخصوصية	Header band · plain text container, max-width 48rem (content not in source)
+6. Motion and interactions
+
+6.1 Header scroll state. On scroll (passive), if scrollY > 24 add .scrolled (bottom border visible, shadow 0 4px 20px rgba(10,37,62,.06)); else remove. Transition 200ms ease.
+
+6.2 Reveal on scroll. IntersectionObserver, threshold: 0.15, rootMargin: "0px 0px -8% 0px". Elements with .reveal start at opacity:0; transform:translateY(24px); on entry set opacity:1; transform:none. Duration 600ms, easing cubic-bezier(.22,1,.36,1). Children of [data-stagger] get transition-delay: calc(var(--i) * 80ms), with --i the child index, capped at 8. Each element animates once (unobserve after entry).
+
+6.3 Stat counters. When the stats row is 40% visible, count each number from 0 to its CONFIG.stats target over 1600ms using easeOutCubic(t) = 1 - (1 - t)^3, updated by requestAnimationFrame, displayed with Math.round, and append +. Run once. Arabic-Indic digits are not used (Latin digits, default).
+
+6.4 Hero marquee strip (H2). The track holds 2 identical sequences. Animation translateX(0 → 50%) (positive, because RTL), 40s, linear, infinite. Pauses on hover.
+
+6.5 Logo marquees (H3). Same mechanism, 35s for شركاؤنا and 45s for عملاؤنا, running in opposite directions (0 → 50% and 0 → -50%). Pause on hover. If a strip has 8 or fewer logos, duplicate the list 3 times.
+
+6.6 Mega-menu dropdown. Opens on mouseenter/focusin after 80ms delay and closes on mouseleave after 150ms. It animates opacity 0→1 and translateY(8px → 0) over 180ms ease-out. Closes on Esc.
+
+6.7 Mobile drawer. Opens by transform: translateX(100% → 0), 320ms, cubic-bezier(.22,1,.36,1); backdrop rgba(10,37,62,.5) fades in over 320ms. While open: body{overflow:hidden}. Closes on backdrop click, close button, Esc, or route change. The service accordion animates max-height over 250ms.
+
+6.8 Card hover. Service, project, article and value cards: translateY(-4px) and a deeper shadow 0 16px 40px rgba(10,37,62,.14) over 200ms ease. Arrow icons in buttons translate -4px (toward the left) on hover over 150ms. Primary button hover: background --brand-dark.
+
+6.9 AI chat demo (H7).
+
+Tabs: clicking a tab sets it active (white pill) and replays its conversation.
+Playback: clear the chat; for each message, in order, show a typing indicator (3 dots, 500ms) for bot messages only, then reveal the message with opacity 0→1 and translateY(8px→0) over 250ms. The gap between messages is 700ms. User messages appear immediately after the gap.
+Starts when the block is 30% visible, once.
+Auto-rotate: after a conversation ends, wait 4000ms, then switch to the next tab (wrapping 4 → 1). Pause on hover or focus inside the block. Clicking a tab stops auto-rotate permanently for that visit.
+School tab voice note: a play-icon bubble with a static waveform and the label 0:14; it is not playable.
+
+6.10 Testimonials. Clicking an avatar crossfades the card content over 300ms. Auto-advance every 6000ms; pause on hover. Only items with text participate (see Questions).
+
+6.11 Projects filter (المشاريع page). Clicking a chip filters cards: non-matching cards fade opacity 1→0 over 200ms, then display:none; matching cards fade in over 250ms. The active chip is --ink with white text.
+
+6.12 Floating WhatsApp button. A pulse ring: box-shadow from 0 0 0 0 rgba(37,211,102,.5) to 0 0 0 14px rgba(37,211,102,0), 2s, infinite ease-out.
+
+6.13 Route change. Fade the <main> content opacity 1→0 over 120ms, swap, then 0→1 over 200ms; window.scrollTo(0,0); update document.title to <page> | بيت التكنولوجيا (the home keeps the original title).
+
+7. Reduced motion and small screens
+@media (prefers-reduced-motion: reduce): disable all transitions and animations. .reveal elements show immediately at final state; counters show final values instantly; marquees stop and the strip becomes a static, wrapping flex row; the AI chat shows all messages of the first tab at once, with no typing indicator and no auto-rotate; route-change fades and the WhatsApp pulse are removed; scroll-behavior:auto.
+<1024px: header links collapse into the drawer; the hero is single column; the mega-menu becomes the drawer accordion.
+<640px: hero floating cards hidden; comparison table scrolls horizontally; all grids become 1 column; footer columns stack; section padding 3.5rem; the floating WhatsApp button shrinks to 3rem.
+Touch devices (hover: none): card hover lift is disabled; marquees do not pause.
+8. Acceptance checklist
+At 1440×900, the header is 4.5rem tall; after scrolling 30px a bottom border appears. Links in order: الرئيسية، من نحن، الخدمات، المشاريع، الوظائف، المقالات, and the تواصل معنا button sits at the far left.
+At 1440×900, hovering "الخدمات" shows 11 service links within 100ms (80ms delay plus 180ms fade).
+At 1440×900, the hero shows the eyebrow, the exact H1 ابتكارات تسويقية رقمية تصنع الفرق لشركتك., two buttons, and the image with two floating cards; at 390×844 the floating cards are hidden and the layout is one column.
+The dark marquee strip scrolls continuously and pauses when hovered (desktop).
+Scrolling the stats row 40% into view counts each number from 0 to its target in about 1.6s, once.
+The comparison table renders 6 rows with ✓ in the Tech House column; at 390px it scrolls sideways without the page scrolling sideways.
+The services grid shows 11 cards: 3 columns at 1440, 2 at 800, 1 at 390.
+The AI block plays tab 1 as: user message, 500ms typing indicator, bot reply, with 700ms gaps. After the last message it switches to tab 2 after 4s. Hovering stops the rotation.
+Exactly 3 project cards show on the home page with the real Arabic descriptions clamped to 4 lines. On #/المشاريع the chip موقع إلكتروني leaves only صحيفة أصداء الخليج visible.
+The contact form shows هذا الحقل مطلوب on empty submit and the success message after valid input. The map iframe is 22rem tall at 1440.
+The footer shows 4 columns at 1440, 2 at 800, 1 at 390, with +966547184428, info@techhouseksa.com and ش عبدالله الإحسائي - الرياض.
+The floating WhatsApp button stays bottom-left on every route and opens https://wa.me/966547184428.
+The only routes available are the 11 route types in §5.0. No route for AI agents, products, Classti, pricing, account, blog-by-category or language versions exists.
+With prefers-reduced-motion: reduce, no element moves; all content is visible on load.
+Lighthouse-style checks: lang="ar" dir="rtl", one <h1> per route, every <img> has alt text, all interactive elements are keyboard reachable with a visible focus ring.
+Questions (unresolved in the material)
+Brand colors: should Tech House keep its red (#ED2924) with Oxira's layout, or adopt Oxira's navy palette fully? This prompt uses red as the accent and navy (#0A253E) for dark surfaces (default).
+Stat numbers: the source shows 0 for projects, happy clients and innovative solutions (animated counters). What are the real targets?
+Partner and client logos are not in the fetched source. Please supply them.
+Fonts, exact colors, spacing and radii for both sites were not available (only text and meta data were read). All are marked (default).
+Oxira inner pages (About, Services, Work, Contact, etc.) were not inspected. Inner-page additions in §5.3 come from the Oxira homepage patterns.
+Comparison table, value cards, AI-spotlight copy, service one-liners and the services detail copy are written by me (default). Please verify claims such as "support after delivery" and "reports tied to real results" before publishing. Oxira's pricing, no-contract and 24/7 claims were intentionally not copied.
+Service images: in the source, the image alt texts do not match their titles (the "ذكاء اصطناعي" tile uses an image labeled "إدارة وسائل التواصل الاجتماعي", and so on). Which image belongs to which service?
+Testimonials: only رنا السيد has text. Are texts available for خالد عثمان and يوسف رشاد?
+Footer year: the source says © 2025. Keep it or update to 2026?
+Careers, privacy policy, article bodies and service detail content are not in the source. Content is needed, or the defaults above stay.
+AI chat samples reuse Oxira's sector conversations as illustrative mockups. Confirm Tech House wants to show them, and whether Tech House actually offers an AI chat/WhatsApp assistant.

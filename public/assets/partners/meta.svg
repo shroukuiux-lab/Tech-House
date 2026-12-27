@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500" fill="none">
+  <defs>
+    <linearGradient id="meta-g1" x1="16" y1="84" x2="104" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0064E0"/>
+      <stop offset="50%" stop-color="#0081FB"/>
+      <stop offset="100%" stop-color="#0064E0"/>
+    </linearGradient>
+    <linearGradient id="meta-g2" x1="20" y1="40" x2="98" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0072F5"/>
+      <stop offset="100%" stop-color="#00A3FF"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(250, 250) scale(2.300) translate(-111.5, -59.5)">
+    <path d="M35 84c-11 0-17-9-17-20 0-15 10-29 22-29 9 0 16 7 23 18 7-11 14-18 23-18 12 0 22 14 22 29 0 11-6 20-17 20-8 0-14-6-22-19l-6-10-6 10c-8 13-14 19-22 19zm5-40c-6 0-12 9-12 19 0 6 3 11 8 11 4 0 8-4 14-14l6-10c-5-4-11-6-16-6zm46 0c-5 0-10 3-15 8l6 10c6 10 10 12 14 12 5 0 8-5 8-11 0-10-6-19-13-19z" fill="url(#meta-g1)"/>
+    <path d="M35 84c-11 0-17-9-17-20 0-15 10-29 22-29 9 0 16 7 23 18" stroke="url(#meta-g2)" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+    <text x="118" y="75" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="600" fill="#1C2B33" letter-spacing="-0.8">Meta</text>
+  </g>
+</svg>
